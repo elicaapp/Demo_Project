@@ -7,6 +7,10 @@ import dotenv from 'dotenv';
 
 // Importar rutas
 import authRoutes from './routes/auth.routes';
+import userRoutes from './routes/user.routes';
+import businessRoutes from './routes/business.routes';
+import serviceRoutes from './routes/service.routes';
+import appointmentRoutes from './routes/appointment.routes';
 
 // Importar middleware
 import { errorHandler } from './middleware/error.middleware';
@@ -54,6 +58,10 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Rutas de la API
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/businesses', businessRoutes);
+app.use('/api/services', serviceRoutes);
+app.use('/api/appointments', appointmentRoutes);
 
 // Ruta de salud del servidor
 app.get('/api/health', (req, res) => {
@@ -73,7 +81,11 @@ app.get('/', (req, res) => {
     version: '1.0.0',
     documentation: '/api/docs',
     health: '/api/health',
-    auth: '/api/auth'
+    auth: '/api/auth',
+    users: '/api/users',
+    businesses: '/api/businesses',
+    services: '/api/services',
+    appointments: '/api/appointments'
   });
 });
 
