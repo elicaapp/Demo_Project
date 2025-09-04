@@ -11,12 +11,10 @@ import { SIZES } from '../constants/sizes';
 import { LoginScreen } from '../screens/LoginScreen';
 import { RegisterScreen } from '../screens/RegisterScreen';
 import { HomeScreen } from '../screens/HomeScreen';
-
-// Placeholder screens (las crearemos después)
-const BusinessesScreen = () => null;
-const ServicesScreen = () => null;
-const AppointmentsScreen = () => null;
-const ProfileScreen = () => null;
+import { BusinessesScreen } from '../screens/BusinessesScreen';
+import { ServicesScreen } from '../screens/ServicesScreen';
+import { AppointmentsScreen } from '../screens/AppointmentsScreen';
+import { ProfileScreen } from '../screens/ProfileScreen';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
