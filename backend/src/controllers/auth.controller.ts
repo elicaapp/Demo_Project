@@ -23,6 +23,8 @@ export class AuthController {
         message: error instanceof Error ? error.message : 'Error al registrar usuario',
         error: error instanceof Error ? error.message : 'Error desconocido'
       });
+      error instanceof Error && console.error(error.message);
+      console.error(error);
     }
   }
 

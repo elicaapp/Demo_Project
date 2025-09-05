@@ -90,8 +90,100 @@ const updateLogoValidation = [
     .withMessage('Debe proporcionar una URL válida para el logo')
 ];
 
-// Rutas públicas
+/**
+ * @swagger
+ * /api/businesses:
+ *   get:
+ *     summary: Obtener todos los negocios
+ *     tags: [Negocios]
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *         description: Número de página
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 10
+ *         description: Número de elementos por página
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         description: Término de búsqueda
+ *     responses:
+ *       200:
+ *         description: Lista de negocios obtenida exitosamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: "Negocios obtenidos exitosamente"
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     businesses:
+ *                       type: array
+ *                       items:
+ *                         $ref: '#/components/schemas/Business'
+ *                     total:
+ *                       type: integer
+ *                       example: 25
+ *                     page:
+ *                       type: integer
+ *                       example: 1
+ *                     limit:
+ *                       type: integer
+ *                       example: 10
+ */
 router.get('/', BusinessController.getBusinesses);
+
+/**
+ * @swagger
+ * /api/businesses/{id}:
+ *   get:
+ *     summary: Obtener un negocio por ID
+ *     tags: [Negocios]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: ID del negocio
+ *     responses:
+ *       200:
+ *         description: Negocio obtenido exitosamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: "Negocio obtenido exitosamente"
+ *                 data:
+ *                   $ref: '#/components/schemas/Business'
+ *       404:
+ *         description: Negocio no encontrado
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
 router.get('/:id', BusinessController.getBusinessById);
 
 // Rutas protegidas - Solo dueños

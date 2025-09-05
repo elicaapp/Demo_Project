@@ -45,7 +45,10 @@ export class ServiceService {
       }
     });
 
-    return service as ServiceResponse;
+    return {
+      ...service,
+      price: service.price.toNumber()
+    } as ServiceResponse;
   }
 
   /**
@@ -109,7 +112,10 @@ export class ServiceService {
     ]);
 
     return {
-      services: services as ServiceResponse[],
+      services: services.map(service => ({
+        ...service,
+        price: service.price.toNumber()
+      })) as ServiceResponse[],
       total,
       page,
       limit
@@ -152,7 +158,10 @@ export class ServiceService {
       }
     });
 
-    return updatedService as ServiceResponse;
+    return {
+      ...updatedService,
+      price: updatedService.price.toNumber()
+    } as ServiceResponse;
   }
 
   /**
@@ -202,7 +211,10 @@ export class ServiceService {
       orderBy: { name: 'asc' }
     });
 
-    return services as ServiceResponse[];
+    return services.map(service => ({
+      ...service,
+      price: service.price.toNumber()
+    })) as ServiceResponse[];
   }
 
   /**

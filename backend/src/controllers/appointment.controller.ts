@@ -24,9 +24,9 @@ export class AppointmentController {
 
       const appointment = await AppointmentService.createAppointment(
         data, 
-        businessId, 
-        userId, 
-        userRole
+        businessId!, 
+        userId!, 
+        userRole!
       );
 
       res.status(201).json({
@@ -49,7 +49,7 @@ export class AppointmentController {
   static async getAppointmentById(req: Request, res: Response): Promise<void> {
     try {
       const { id } = req.params;
-      const appointment = await AppointmentService.getAppointmentById(id);
+      const appointment = await AppointmentService.getAppointmentById(id!);
 
       if (!appointment) {
         res.status(404).json({
@@ -86,7 +86,7 @@ export class AppointmentController {
       const dateTo = req.query.dateTo as string;
 
       const result = await AppointmentService.getAppointmentsByBusiness(
-        businessId, 
+        businessId!, 
         page, 
         limit, 
         status, 
@@ -117,7 +117,7 @@ export class AppointmentController {
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;
 
-      const result = await AppointmentService.getAppointmentsByClient(clientId, page, limit);
+      const result = await AppointmentService.getAppointmentsByClient(clientId!, page, limit);
 
       res.status(200).json({
         success: true,
@@ -165,7 +165,7 @@ export class AppointmentController {
           });
           return;
         }
-        result = await AppointmentService.getAppointmentsByBusiness(businessId, page, limit);
+        result = await AppointmentService.getAppointmentsByBusiness(businessId!, page, limit);
       }
 
       res.status(200).json({
@@ -200,7 +200,7 @@ export class AppointmentController {
         return;
       }
 
-      const appointment = await AppointmentService.updateAppointment(id, data, userId, userRole);
+      const appointment = await AppointmentService.updateAppointment(id!, data, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -233,7 +233,7 @@ export class AppointmentController {
         return;
       }
 
-      const appointment = await AppointmentService.cancelAppointment(id, userId, userRole);
+      const appointment = await AppointmentService.cancelAppointment(id!, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -266,7 +266,7 @@ export class AppointmentController {
         return;
       }
 
-      const appointment = await AppointmentService.confirmAppointment(id, userId, userRole);
+      const appointment = await AppointmentService.confirmAppointment(id!, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -289,7 +289,7 @@ export class AppointmentController {
     try {
       const { businessId, date } = req.params;
 
-      const result = await AppointmentService.getAppointmentsByDate(businessId, date);
+      const result = await AppointmentService.getAppointmentsByDate(businessId!, date!);
 
       res.status(200).json({
         success: true,

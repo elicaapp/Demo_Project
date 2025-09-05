@@ -21,7 +21,7 @@ export class ServiceController {
         return;
       }
 
-      const service = await ServiceService.createService(data, businessId, userId, userRole);
+      const service = await ServiceService.createService(data, businessId!, userId!, userRole!);
 
       res.status(201).json({
         success: true,
@@ -43,7 +43,7 @@ export class ServiceController {
   static async getServiceById(req: Request, res: Response): Promise<void> {
     try {
       const { id } = req.params;
-      const service = await ServiceService.getServiceById(id);
+      const service = await ServiceService.getServiceById(id!);
 
       if (!service) {
         res.status(404).json({
@@ -77,7 +77,7 @@ export class ServiceController {
       const limit = parseInt(req.query.limit as string) || 10;
       const search = req.query.search as string;
 
-      const result = await ServiceService.getServicesByBusiness(businessId, page, limit, search);
+      const result = await ServiceService.getServicesByBusiness(businessId!, page, limit, search);
 
       res.status(200).json({
         success: true,
@@ -111,7 +111,7 @@ export class ServiceController {
         return;
       }
 
-      const service = await ServiceService.updateService(id, data, userId, userRole);
+      const service = await ServiceService.updateService(id!, data, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -144,7 +144,7 @@ export class ServiceController {
         return;
       }
 
-      await ServiceService.deleteService(id, userId, userRole);
+      await ServiceService.deleteService(id!, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -165,7 +165,7 @@ export class ServiceController {
   static async getServicesByCategory(req: Request, res: Response): Promise<void> {
     try {
       const { businessId, category } = req.params;
-      const services = await ServiceService.getServicesByCategory(businessId, category);
+      const services = await ServiceService.getServicesByCategory(businessId!, category!);
 
       res.status(200).json({
         success: true,
@@ -187,7 +187,7 @@ export class ServiceController {
   static async getServiceCategories(req: Request, res: Response): Promise<void> {
     try {
       const { businessId } = req.params;
-      const categories = await ServiceService.getServiceCategories(businessId);
+      const categories = await ServiceService.getServiceCategories(businessId!);
 
       res.status(200).json({
         success: true,

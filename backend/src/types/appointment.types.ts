@@ -56,3 +56,4 @@ export interface AppointmentCalendarResponse {
   date: string; // YYYY-MM-DD
   appointments: AppointmentResponse[];
 }
+

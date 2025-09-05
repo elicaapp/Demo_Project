@@ -16,6 +16,7 @@ import appointmentRoutes from './routes/appointment.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { notFoundHandler } from './middleware/notFound.middleware';
 import { config } from './config';
+import { setupSwagger } from './config/swagger';
 
 // Cargar variables de entorno
 dotenv.config();
@@ -56,6 +57,9 @@ app.use(limiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Configurar Swagger
+setupSwagger(app);
+
 // Rutas de la API
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
@@ -79,7 +83,7 @@ app.get('/', (req, res) => {
   res.json({
     message: 'Bienvenido a ElicaApp API',
     version: '1.0.0',
-    documentation: '/api/docs',
+    documentation: '/api-docs',
     health: '/api/health',
     auth: '/api/auth',
     users: '/api/users',

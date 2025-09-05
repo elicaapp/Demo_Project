@@ -230,3 +230,4 @@ export class BusinessService {
     return updatedBusiness as BusinessResponse;
   }
 }
+

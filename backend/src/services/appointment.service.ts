@@ -99,7 +99,13 @@ export class AppointmentService {
       }
     });
 
-    return appointment as AppointmentResponse;
+    return {
+      ...appointment,
+      service: {
+        ...appointment.service,
+        price: appointment.service.price.toNumber()
+      }
+    } as AppointmentResponse;
   }
 
   /**
@@ -138,7 +144,15 @@ export class AppointmentService {
       }
     });
 
-    return appointment as AppointmentResponse | null;
+    if (!appointment) return null;
+    
+    return {
+      ...appointment,
+      service: {
+        ...appointment.service,
+        price: appointment.service.price.toNumber()
+      }
+    } as AppointmentResponse;
   }
 
   /**
@@ -205,7 +219,13 @@ export class AppointmentService {
     ]);
 
     return {
-      appointments: appointments as AppointmentResponse[],
+      appointments: appointments.map(appointment => ({
+        ...appointment,
+        service: {
+          ...appointment.service,
+          price: appointment.service.price.toNumber()
+        }
+      })) as AppointmentResponse[],
       total,
       page,
       limit
@@ -261,7 +281,13 @@ export class AppointmentService {
     ]);
 
     return {
-      appointments: appointments as AppointmentResponse[],
+      appointments: appointments.map(appointment => ({
+        ...appointment,
+        service: {
+          ...appointment.service,
+          price: appointment.service.price.toNumber()
+        }
+      })) as AppointmentResponse[],
       total,
       page,
       limit
@@ -333,7 +359,13 @@ export class AppointmentService {
       }
     });
 
-    return updatedAppointment as AppointmentResponse;
+    return {
+      ...updatedAppointment,
+      service: {
+        ...updatedAppointment.service,
+        price: updatedAppointment.service.price.toNumber()
+      }
+    } as AppointmentResponse;
   }
 
   /**
@@ -410,7 +442,13 @@ export class AppointmentService {
 
     return {
       date,
-      appointments: appointments as AppointmentResponse[]
+      appointments: appointments.map(appointment => ({
+        ...appointment,
+        service: {
+          ...appointment.service,
+          price: appointment.service.price.toNumber()
+        }
+      })) as AppointmentResponse[]
     };
   }
 }

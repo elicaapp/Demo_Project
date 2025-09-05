@@ -108,7 +108,7 @@ export class BusinessController {
         return;
       }
 
-      const business = await BusinessService.updateBusiness(id, data, userId, userRole);
+      const business = await BusinessService.updateBusiness(id!, data, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -141,7 +141,7 @@ export class BusinessController {
         return;
       }
 
-      await BusinessService.deleteBusiness(id, userId, userRole);
+      await BusinessService.deleteBusiness(id!, userId!, userRole!);
 
       res.status(200).json({
         success: true,
@@ -213,7 +213,7 @@ export class BusinessController {
         return;
       }
 
-      const business = await BusinessService.updateBusinessLogo(id, logoUrl, userId, userRole);
+      const business = await BusinessService.updateBusinessLogo(id!, logoUrl, userId!, userRole!);
 
       res.status(200).json({
         success: true,

@@ -50,3 +50,4 @@ export interface BusinessListResponse {
   page: number;
   limit: number;
 }
+

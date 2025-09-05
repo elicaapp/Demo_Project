@@ -8,3 +8,4 @@ const router = Router();
 router.get('/profile', authenticateToken, AuthController.getProfile);
 
 export default router;
+
